@@ -11,7 +11,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand Section */}
           <div className="md:col-span-2">
-            <img src={logo} alt="Githubstreak logo" className="w-28 mb-4" />
+            <img src={logo} alt="GitHubStreak logo" className="h-10 w-auto mb-4" />
             <p className="text-gray-400 text-sm max-w-md leading-relaxed">
               Build your coding habit, one commit at a time. Join thousands of
               developers who stay accountable and maintain their GitHub
@@ -45,7 +45,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="#leaderboard"
+                  href="/dashboard#leaderboard"
                   className="text-gray-400 hover:text-green-400 transition-colors text-sm"
                 >
                   Leaderboard
@@ -106,10 +106,10 @@ const Footer = () => {
         <div className="border-t border-slate-800 pt-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-gray-500 text-sm">
-              © {new Date().getFullYear()} Githubstreak. All rights reserved.
+              © {new Date().getFullYear()} GitHubStreak. All rights reserved.
             </p>
             <p className="text-gray-500 text-sm font-medium">
-              #githubstreak '26 — Built with 💚 for developers
+              #githubstreak &apos;26 — Built with 💚 for developers
             </p>
           </div>
         </div>

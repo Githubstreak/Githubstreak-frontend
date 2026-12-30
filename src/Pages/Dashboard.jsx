@@ -14,7 +14,6 @@ import StreakPledge from "../components/StreakPledge";
 import ShareableProfileCard from "../components/ShareableProfileCard";
 import CodingPatternsAnalytics from "../components/CodingPatternsAnalytics";
 import ErrorBoundary from "../components/ErrorBoundary";
-import Nav from "../components/Nav";
 import { TopThreeSkeleton, LeaderboardSkeleton } from "../components/Skeleton";
 import {
   FaExclamationTriangle,
@@ -66,19 +65,8 @@ const Dashboard = () => {
   const longestStreak = userStats?.longestStreak?.count ?? currentStreak;
   const totalContributions = userStats?.contributions ?? 0;
 
-  // Show loading state while Clerk is initializing
-  console.log(
-    "[Dashboard] Render: isLoaded:",
-    isLoaded,
-    "isSignedIn:",
-    isSignedIn,
-    "user:",
-    user
-  );
   if (!isLoaded) {
     return (
-      <>
-        <Nav />
         <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-950 pt-20">
           <div className="flex items-center justify-center py-32">
             <div className="text-center">
@@ -87,13 +75,10 @@ const Dashboard = () => {
             </div>
           </div>
         </main>
-      </>
     );
   }
 
   return (
-    <>
-      <Nav />
       <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-950 pt-20">
         {/* Confetti celebration for milestones */}
         {isSignedIn && (
@@ -266,7 +251,6 @@ const Dashboard = () => {
         {/* Community Quote */}
         <CommunityLead />
       </main>
-    </>
   );
 };
 

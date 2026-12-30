@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import React, { useId } from 'react'
 
 const InputText = React.forwardRef(function InputText({

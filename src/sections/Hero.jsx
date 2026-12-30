@@ -49,7 +49,7 @@ const Hero = () => {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight">
-            <span className="text-white">Build Your</span>
+            <span className="text-white">Build Your </span>
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-500">
               Coding Habit

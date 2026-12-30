@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { FaQuoteLeft, FaRedo } from "react-icons/fa";
 import { getDailyQuote, getRandomQuote } from "../utils/quotes";
 
@@ -35,7 +35,7 @@ const MotivationalQuote = ({ className = "" }) => {
         }`}
       >
         <p className="text-gray-300 text-sm md:text-base italic mb-3 leading-relaxed">
-          "{quote.text}"
+          &quot;{quote.text}&quot;
         </p>
         <p className="text-gray-500 text-xs text-right">— {quote.author}</p>
       </div>

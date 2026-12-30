@@ -30,4 +30,13 @@ export default defineConfig({
       },
     }),
   ],
+  test: {
+    environment: "jsdom",
+    setupFiles: "./src/test/setup.js",
+    css: false,
+    coverage: {
+      reporter: ["text", "lcov"],
+      include: ["src/**/*.{js,jsx}"],
+    },
+  },
 });

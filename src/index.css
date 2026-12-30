@@ -2,14 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Hide scrollbars globally while keeping scroll functionality */
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
 * {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: thin;
+  scrollbar-color: #475569 transparent;
 }
 
 *::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* Thin scrollbar for specific elements that need visual scrolling hint */

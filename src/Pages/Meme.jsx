@@ -7,7 +7,6 @@ import { Container } from "../components/Container";
 // import { Header } from "../components/Header";
 import { ButtonArrow } from "../assets/buttonArrow";
 import { AnimatePresence, motion } from "framer-motion";
-import html2canvas from "html2canvas";
 import { Loader } from "../components/Loader";
 import { useSearchParams } from "react-router-dom";
 
@@ -204,7 +203,7 @@ const headingContainer = useRef(null)
       }}
       transition={transition}
     >
-      <Container className="h-full pt-7 font-sans ">
+      <Container className="h-full pt-20 font-sans ">
         {/* <Header myData={myData} comparerData={comparerData} clearDataCallBack={clearDataCallBack} /> */}
        
 

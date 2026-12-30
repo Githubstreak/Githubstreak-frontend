@@ -31,7 +31,6 @@ const useGetLeaderboard = () => {
           throw new Error(`HTTP error! status: ${res.status}`);
         }
         const data = await res.json();
-        console.log("Leaderboard API response:", data);
         if (Array.isArray(data)) {
           const transformedData = transformLeaderboard(data);
           setLeaderboard(transformedData);
