@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+ 
 import { Line } from "react-chartjs-2";
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, PointElement, LineElement, Tooltip } from "chart.js";
 import { useEffect, useState } from "react";
@@ -38,7 +38,7 @@ export function LinneChart({myData, comparerData, userNames}) {
         if (comparerContributions.length < maxLength) {
           setComparerContributions(padArray(comparerContributions, maxLength));
         }
-      }, []);
+      }, [myContributions, comparerContributions]);
  
     const LINECHART_DATA = {
         labels: mainLabel,

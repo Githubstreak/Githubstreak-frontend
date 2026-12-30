@@ -4,7 +4,7 @@ import { useState } from "react";
 /**
  * ShareButton - Allows users to share their streak on X/Twitter
  */
-const ShareButton = ({ currentStreak, username }) => {
+const ShareButton = ({ currentStreak }) => {
   const [copied, setCopied] = useState(false);
 
   const getShareText = () => {

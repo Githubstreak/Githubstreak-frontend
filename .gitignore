@@ -128,3 +128,12 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# OS / editor clutter
+.DS_Store
+**/.DS_Store
+.claude/
+*.jar
+
+# Test coverage
+coverage/

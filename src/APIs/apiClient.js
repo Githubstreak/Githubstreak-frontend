@@ -1,12 +1,12 @@
 import axios from "axios";
+import { resolveApiBase } from "../utils/apiBase";
 
 /**
  * API Base URL
- * Uses environment-based URL for development/production
+ * Uses VITE_API_URL when set, otherwise localhost in development
+ * and the production API in deployed builds.
  */
-export const API_BASE = import.meta.env.DEV
-  ? "http://localhost:3001"
-  : "https://api.ggithubstreak.com";
+export const API_BASE = resolveApiBase();
 
 /**
  * Store the current user ID for API requests

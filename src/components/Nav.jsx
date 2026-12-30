@@ -100,7 +100,7 @@ export default function Nav() {
               width={36}
               src="/logo.png"
               className="transition-transform group-hover:scale-110"
-              alt="Githubstreak"
+              alt=""
             />
             <span className="hidden sm:block text-white font-bold text-lg">
               GitHub<span className="text-green-500">Streak</span>
@@ -197,7 +197,7 @@ export default function Nav() {
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:flex items-center justify-center w-9 h-9 bg-slate-800 hover:bg-slate-700 rounded-full transition-colors"
-              aria-label="Githubstreak on GitHub"
+              aria-label="GitHubStreak on GitHub"
             >
               <Github className="w-5 h-5" />
             </a>

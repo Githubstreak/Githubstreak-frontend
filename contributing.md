@@ -1,68 +1,56 @@
-
 # Contributing to GitHubStreak
 
-1. **Fork the Repository**  
+1. **Fork the repository**  
    Click the "Fork" button at the top right of this page to create your own copy of the repository.
 
-2. **Clone Your Fork**  
-   Run the following command to download your fork to your local machine:
+2. **Clone your fork**  
    ```bash
-   git clone https://github.com/your-username/githubstreak.-me-.git
+   git clone https://github.com/your-username/Githubstreak-frontend.git
    ```
-3. **Setting up Environment Variables**  
 
-  1. Create a new file named `.env` in the root directory of the project.
-  2. Copy the contents of `.env.example` into the new `.env` file.
-  3. Replace the placeholder values with your own credentials and configuration settings.
+3. **Set up environment variables**  
+   1. Copy `.env.example` to `.env`.
+   2. Replace the placeholder Clerk publishable key with your own.
+   3. Optionally set `VITE_API_URL` if you are running the backend locally.
 
-Note: The `.env` file should never be committed to version control, as it contains sensitive information.
+   Never commit `.env`. The example file contains placeholders only.
 
-4. **Create a New Branch**  
-   Switch to a new branch where you’ll make your changes:
+4. **Create a new branch**  
    ```bash
    git checkout -b your-branch-name
    ```
 
-5. **Make Your Changes**  
-   Edit the code as needed and commit your changes with a clear, concise message:
+5. **Make your changes**  
+   Edit the code, then run:
+
    ```bash
-   git commit -m "Describe your changes here"
+   npm test
+   npm run lint
    ```
 
-6. **Push Your Changes**  
-   Upload your changes to your fork on GitHub:
+6. **Commit and push**  
    ```bash
+   git commit -m "Describe your changes here"
    git push origin your-branch-name
    ```
 
-7. **Submit a Pull Request**  
-   Go to the original repository on GitHub and open a pull request from your fork. Provide a clear description of your changes and why they are necessary.
+7. **Submit a pull request**  
+   Open a pull request against `Githubstreak/Githubstreak-frontend` and describe what changed and why.
 
 ## Code of Conduct
 
-By participating in this project, you are expected to uphold our [Code of Conduct](CODE_OF_CONDUCT.md). Please read it carefully before making any contributions.
+By participating in this project, you are expected to uphold our [Code of Conduct](CODE_OF_CONDUCT.md).
 
+## Coding style
 
-## Coding Style and Conventions
+- Follow the existing React and Tailwind patterns in `src/`.
+- Keep API response mapping in `src/utils/transforms.js`.
+- Add or update tests for logic and UI you change.
 
-- Follow the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript) for JavaScript code.
-- Use consistent naming conventions and follow the existing project structure.
-- Write clear and concise comments to explain complex logic or sections of code.
+## Reporting issues
 
-## Reporting Issues
-
-If you encounter any bugs or have feature requests, please open a new issue on the [issue tracker](https://github.com/edmondakwasi/githubstreak./issues). When reporting a bug, please include as much detail as possible, including steps to reproduce the issue and any relevant error messages or screenshots.
-
-## Pull Requests
-
-1. Ensure that your code is well-documented and follows the project's coding style and conventions.
-2. Update the project's documentation if your changes introduce new features or modify existing behavior.
-3. Include relevant tests for any new functionality or bug fixes.
-4. Describe your changes in detail in the pull request description.
-5. Be responsive to feedback and questions during the review process.
+Open an issue on the [issue tracker](https://github.com/Githubstreak/Githubstreak-frontend/issues) with steps to reproduce, expected behavior, and screenshots when relevant.
 
 ## License
 
 By contributing to GitHubStreak, you agree that your contributions will be licensed under the [MIT License](LICENSE).
-
-Thank you for your contributions! We appreciate your efforts to make GitHubStreak better.

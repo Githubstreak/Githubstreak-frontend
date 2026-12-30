@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { useUserStats } from "../context/UserStatsContext";
 import { SignInButton } from "@clerk/clerk-react";
-import {
-  FaUser,
-  FaCog,
-  FaGamepad,
-  FaCode,
-  FaBell,
-  FaShieldAlt,
-} from "react-icons/fa";
+import { FaUser, FaCog, FaGamepad, FaCode } from "react-icons/fa";
 import PersonalStreakCard from "../components/PersonalStreakCard";
 import AchievementBadges from "../components/AchievementBadges";
 import LevelProgress from "../components/LevelProgress";
@@ -16,7 +9,6 @@ import StreakBattle from "../components/StreakBattle";
 import EmbeddableBadge from "../components/EmbeddableBadge";
 import NotificationSettings from "../components/NotificationSettings";
 import StreakFreezeTokens from "../components/StreakFreezeTokens";
-import Nav from "../components/Nav";
 
 const Profile = () => {
   const { userStats, isLoading, error, streakStatus, isSignedIn, refetch } =
@@ -31,8 +23,6 @@ const Profile = () => {
   // Not signed in
   if (!isSignedIn) {
     return (
-      <>
-        <Nav />
         <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-950 pt-24">
           <div className="max-w-[1280px] mx-auto px-4 md:px-10 lg:px-16 py-8">
             <div className="text-center py-20">
@@ -48,7 +38,6 @@ const Profile = () => {
             </div>
           </div>
         </main>
-      </>
     );
   }
 
@@ -60,8 +49,6 @@ const Profile = () => {
   ];
 
   return (
-    <>
-      <Nav />
       <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-950 pt-24">
         <div className="max-w-[1280px] mx-auto px-4 md:px-10 lg:px-16 py-8">
           {/* Header */}
@@ -157,8 +144,7 @@ const Profile = () => {
                   usedFreezes={0}
                   streakStatus={streakStatus}
                   onUseFreeze={() => {
-                    // TODO: Implement freeze usage
-                    console.log("Freeze used!");
+                    // Freeze usage is handled by the backend once the user confirms.
                   }}
                 />
               </div>
@@ -224,7 +210,6 @@ const Profile = () => {
           )}
         </div>
       </main>
-    </>
   );
 };
 

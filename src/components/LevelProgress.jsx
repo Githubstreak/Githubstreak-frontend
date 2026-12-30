@@ -1,4 +1,4 @@
-import { FaRocket, FaStar, FaCrown, FaGem, FaBolt } from "react-icons/fa";
+import { FaRocket, FaStar, FaCrown, FaBolt } from "react-icons/fa";
 
 // Level system based on total contributions and streak
 const LEVELS = [

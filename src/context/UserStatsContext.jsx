@@ -10,6 +10,7 @@ import { useUser, useAuth } from "@clerk/clerk-react";
 import PropTypes from "prop-types";
 import api, { setAuthToken } from "../APIs/apiClient";
 import { transformUserStats } from "../utils/transforms";
+import { getStreakStatus, getTimeUntilReset } from "../utils/streakStatus";
 
 const UserStatsContext = createContext(null);
 
@@ -28,22 +29,12 @@ export const UserStatsProvider = ({ children }) => {
 
   // Set auth token for API requests when user is loaded
   useEffect(() => {
-    console.log(
-      "[UserStatsContext] useEffect: isLoaded:",
-      isLoaded,
-      "user:",
-      user
-    );
     const setupAuth = async () => {
       if (isLoaded && user) {
         try {
           const token = await getToken();
           setAuthToken(token, user.id);
           setIsAuthReady(true);
-          console.log(
-            "[UserStatsContext] Auth ready, token set, userId:",
-            user.id
-          );
         } catch (err) {
           console.error("Failed to get auth token:", err);
           setAuthToken(null, null);
@@ -53,7 +44,6 @@ export const UserStatsProvider = ({ children }) => {
         // Only clear auth when we're certain user is not signed in
         setAuthToken(null, null);
         setIsAuthReady(false);
-        console.log("[UserStatsContext] Auth cleared, user signed out");
       }
       // If not loaded yet, keep previous state to prevent flash
     };
@@ -80,14 +70,6 @@ export const UserStatsProvider = ({ children }) => {
 
   // Only fetch stats after auth is ready to avoid race condition
   useEffect(() => {
-    console.log(
-      "[UserStatsContext] Stats fetch effect: isLoaded:",
-      isLoaded,
-      "user:",
-      user,
-      "isAuthReady:",
-      isAuthReady
-    );
     if (isLoaded && user && isAuthReady) {
       fetchUserStats();
     }
@@ -100,59 +82,15 @@ export const UserStatsProvider = ({ children }) => {
   }, [rawStats]);
 
   // Calculate streak status based on last contribution
-  const streakStatus = useMemo(() => {
-    if (!userStats?.lastContributionDate) return null;
+  const streakStatus = useMemo(
+    () => getStreakStatus(userStats?.lastContributionDate),
+    [userStats?.lastContributionDate]
+  );
 
-    const lastContrib = new Date(userStats.lastContributionDate);
-    const now = new Date();
-
-    // Use UTC for consistent comparison with backend
-    const todayUTC = new Date(
-      Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
-    );
-    const yesterdayUTC = new Date(todayUTC);
-    yesterdayUTC.setUTCDate(yesterdayUTC.getUTCDate() - 1);
-
-    const lastContribDateUTC = new Date(
-      Date.UTC(
-        lastContrib.getUTCFullYear(),
-        lastContrib.getUTCMonth(),
-        lastContrib.getUTCDate()
-      )
-    );
-
-    if (lastContribDateUTC.getTime() === todayUTC.getTime()) {
-      return "today"; // Committed today - streak safe
-    } else if (lastContribDateUTC.getTime() === yesterdayUTC.getTime()) {
-      return "pending"; // Committed yesterday - needs to commit today
-    } else {
-      return "broken"; // Streak is broken
-    }
-  }, [userStats?.lastContributionDate]);
-
-  // Calculate time until streak resets (midnight UTC)
-  const timeUntilReset = useMemo(() => {
-    const now = new Date();
-    const midnightUTC = new Date(
-      Date.UTC(
-        now.getUTCFullYear(),
-        now.getUTCMonth(),
-        now.getUTCDate() + 1, // Next day
-        0,
-        0,
-        0 // Midnight
-      )
-    );
-
-    const msUntilReset = midnightUTC.getTime() - now.getTime();
-    const hours = Math.floor(msUntilReset / (1000 * 60 * 60));
-    const minutes = Math.floor((msUntilReset % (1000 * 60 * 60)) / (1000 * 60));
-
-    return { hours, minutes, msUntilReset };
-  }, []);
+  const timeUntilReset = useMemo(() => getTimeUntilReset(), []);
 
   const value = useMemo(() => {
-    const val = {
+    return {
       user,
       userStats,
       isLoading,
@@ -164,8 +102,6 @@ export const UserStatsProvider = ({ children }) => {
       lastFetched,
       refetch: fetchUserStats,
     };
-    console.log("[UserStatsContext] Context value:", val);
-    return val;
   }, [
     user,
     userStats,

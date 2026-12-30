@@ -16,7 +16,6 @@ const StreakBattle = ({ userStats, username }) => {
   const [activeTab, setActiveTab] = useState("challenge"); // 'challenge' or 'join'
 
   const currentStreak = userStats?.currentStreak?.count ?? 0;
-  const longestStreak = userStats?.longestStreak?.count ?? currentStreak;
 
   // Generate a unique battle code
   const generateBattleCode = () => {
@@ -211,7 +210,7 @@ const StreakBattle = ({ userStats, username }) => {
           {getWinner() === "tie" && (
             <div className="text-center mt-4 text-yellow-400">
               <FaUserFriends className="inline mr-2" />
-              It's a tie! Both at {currentStreak} days!
+              It&apos;s a tie! Both at {currentStreak} days!
             </div>
           )}
 

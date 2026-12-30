@@ -1,3 +1,3 @@
-export const API_URL = import.meta.env.DEV
-  ? "http://localhost:3001"
-  : "https://api.ggithubstreak.com";
+import { resolveApiBase } from "./apiBase";
+
+export const API_URL = resolveApiBase();
