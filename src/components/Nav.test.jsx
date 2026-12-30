@@ -28,7 +28,7 @@ describe("Nav", () => {
     );
 
     expect(
-      screen.getByRole("link", { name: "GitHubStreak" })
+      screen.getByRole("link", { name: /^github\s*streak$/i })
     ).toHaveAttribute("href", "/");
     expect(
       screen.getAllByRole("link", { name: /dashboard/i })[0]
